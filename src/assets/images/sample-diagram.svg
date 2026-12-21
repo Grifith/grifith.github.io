@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d">
   <title id="t">How this blog is built and deployed</title>
-  <desc id="d">Markdown posts and Nunjucks layouts in src go into Eleventy, which writes static HTML to _site. A push to main triggers GitHub Actions, which uploads _site as a Pages artifact and deploys it to grifith.github.io.</desc>
+  <desc id="d">Markdown posts and Nunjucks layouts in src go into Eleventy, which writes static HTML to _site. A push to main triggers GitHub Actions, which uploads _site as a Pages artifact and deploys it to grifithmathew.com.</desc>
   <defs>
     <style>
       :root { --ink: #1f2328; --paper: #fffdf8; --fill-a: #fff1cf; --fill-b: #e6f0ff; --fill-c: #e7f5ea; --muted: #5c636b; --accent: #b4442c; }
@@ -77,7 +77,7 @@
   <!-- pages box -->
   <path class="box c" d="M544 222 Q616 218 688 222 Q692 268 687 314 Q615 318 546 314 Q540 268 544 222 Z"/>
   <text class="label" x="616" y="256" text-anchor="middle">GitHub Pages</text>
-  <text class="small" x="616" y="280" text-anchor="middle">grifith.github.io</text>
+  <text class="small" x="616" y="280" text-anchor="middle">grifithmathew.com</text>
 
   <!-- annotation -->
   <text class="note" x="360" y="190" text-anchor="middle">same build, locally and in CI</text>
