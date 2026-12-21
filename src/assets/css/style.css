@@ -196,29 +196,33 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 
 /* Landing hero (homepage) */
 .hero { padding-block: 0 1rem; margin-bottom: 2.5rem; }
-/* Banner and intro share one width: wider than the text column, never wider than the screen */
-.hero-banner, .intro {
+/* Banner + portrait row and the intro share one width: wider than the text
+   column, never wider than the screen */
+.hero-top, .intro {
   width: min(960px, calc(100vw - 2 * var(--gutter)));
   position: relative;
   left: 50%;
   transform: translateX(-50%);
 }
-.hero-banner {
+/* 4fr : 1fr with a 4:1 banner and a square photo gives both the same height */
+.hero-top {
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+.hero-banner, .hero-photo {
   display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  height: auto;
-  aspect-ratio: 1400 / 350;
   object-fit: cover;
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 2.5rem;
-  align-items: start;
-  margin-top: 2.5rem;
-}
+.hero-banner { aspect-ratio: 1400 / 350; }
+.hero-photo { aspect-ratio: 1 / 1; object-position: center 30%; }
+.intro { margin-top: 2.25rem; }
 .intro-name {
   margin: 0 0 0.6rem;
   font-family: var(--font-sans);
@@ -234,22 +238,20 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
   color: var(--muted);
   line-height: 1.45;
 }
-.intro-text p { font-family: var(--font-sans); font-size: 1.02rem; line-height: 1.7; margin: 0 0 1rem; }
-.intro-text .intro-lead { font-size: 1.15rem; color: var(--text); font-weight: 500; }
-.intro-photo {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  margin-top: 0.4rem;
-}
+.intro-text p { font-family: var(--font-sans); font-size: 1.04rem; line-height: 1.72; margin: 0 0 1rem; }
+.intro-text .intro-lead { font-size: 1.2rem; color: var(--text); font-weight: 500; line-height: 1.55; }
 @media (max-width: 720px) {
-  .intro { grid-template-columns: 1fr; gap: 1.25rem; }
-  .intro-photo { order: -1; width: 120px; height: 120px; border-radius: 50%; margin-top: 0; }
+  .hero-top { grid-template-columns: 1fr; }
+  .hero-photo {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    margin: -56px 0 0 16px;     /* small circle overlapping the banner's bottom-left */
+    border: 4px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border);
+    position: relative;
+  }
+  .intro { margin-top: 1rem; }
 }
-
 
 /* Skills constellation map: wider than the text column, like the banner */
 .skills-map { margin: 0 0 3rem; }

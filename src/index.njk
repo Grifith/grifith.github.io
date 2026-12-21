@@ -3,7 +3,10 @@ layout: base.njk
 permalink: /
 ---
 <section class="hero" aria-labelledby="hero-name">
-  <img class="hero-banner" src="/assets/images/banner.svg" alt="" width="1400" height="350" fetchpriority="high">
+  <div class="hero-top">
+    <img class="hero-banner" src="/assets/images/banner.svg" alt="" width="1400" height="350" fetchpriority="high">
+    <img class="hero-photo" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="350" height="350">
+  </div>
   <div class="intro">
     <div class="intro-text">
       <h1 id="hero-name" class="intro-name">{{ site.author.name }}</h1>
@@ -13,7 +16,6 @@ permalink: /
       <p>Grounded in first-principles thinking from math and physics, I engineer the reliability layer: agentic workflows, evaluation frameworks, and failure-aware designs spanning embeddings, orchestration, and cloud-native infrastructure. I treat data, models, and infrastructure as one integrated system, designing across the full lifecycle from blank page to high-throughput pipelines processing millions of events per day with millisecond-level latency for real-time decisions and personalization. My focus is durability: systems that are observable, cost-efficient, extensible, and clearly owned.</p>
       <p>I build with the awareness that modern AI is powerful but unstable, prone to hallucinations, drift, and emergent edge cases. Reliability does not come from optimism; it comes from disciplined engineering and continuous verification.</p>
     </div>
-    <img class="intro-photo" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="256" height="256">
   </div>
 </section>
 
