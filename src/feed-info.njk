@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Follow via RSS
+summary: "Get new posts in your feed reader."
+permalink: /feed/
+---
+<h1>Follow via RSS</h1>
+<p class="lead">Get every new post delivered to your feed reader, with no account or email address needed.</p>
+
+<p>Copy this address into a feed reader such as <a href="https://feedly.com/">Feedly</a>, <a href="https://www.inoreader.com/">Inoreader</a> or <a href="https://netnewswire.com/">NetNewsWire</a>:</p>
+
+<pre class="feed-address"><code>{{ "/feed.xml" | absoluteUrl(site.url) }}</code></pre>
+
+<p>Prefer email or LinkedIn? Subscribe to my newsletter, <a href="{{ site.author.newsletter }}" rel="noopener"><em>Learn, Share, Grow</em></a>.</p>
+
+<h2 class="section-heading">What is RSS?</h2>
+<p>RSS is an open, decades-old standard for following websites. A feed reader checks the sites you follow and shows new posts in one place. No algorithm decides what you see, and you can unsubscribe with one click.</p>

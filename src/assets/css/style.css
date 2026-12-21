@@ -525,6 +525,8 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 .btn-secondary { border-color: var(--border); color: var(--text); }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
+.feed-address { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; }
+
 /* ---------- Site footer ---------- */
 
 .site-footer {
