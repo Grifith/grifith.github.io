@@ -56,10 +56,12 @@ permalink: /
 </section>
 {%- endif %}
 
+{%- set featuredItems = featured | notOnBlog(collections.posts) %}
+{%- if featuredItems.length %}
 <section class="featured" aria-labelledby="featured-heading">
   <h2 id="featured-heading" class="section-heading">Featured on LinkedIn</h2>
   <ul class="featured-list">
-    {%- for item in featured %}
+    {%- for item in featuredItems %}
     <li>
       <a href="{{ item.url }}" rel="noopener">
         <span class="featured-title">{{ item.title }}</span>
@@ -70,3 +72,4 @@ permalink: /
   </ul>
   <p class="muted more-note">More in my newsletter, <a href="{{ site.author.newsletter }}">Learn, Share, Grow</a> →</p>
 </section>
+{%- endif %}

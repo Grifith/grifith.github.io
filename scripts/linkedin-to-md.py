@@ -46,18 +46,55 @@ class Converter(HTMLParser):
         self.fig = None        # current figure: {"src":..., "cap":[]}
         self.pre = None
         self.link = None
+        self.emph = []         # buffer indexes of open emphasis markers
 
     # ---- helpers
+    @staticmethod
+    def fix_flanking(text):
+        """Use HTML tags where CommonMark would not parse ** / * emphasis.
+
+        `**Overhead-**Indexes`: a closing delimiter after punctuation and
+        directly before a word character is not right-flanking, so the
+        asterisks would render literally. Same for openers after a word.
+        """
+        def repl(m):
+            before, marker, inner, after = m.group(1), m.group(2), m.group(3), m.group(4)
+            bad_close = after and after[0].isalnum() and not inner[-1].isalnum()
+            bad_open = before and before[-1].isalnum() and not inner[0].isalnum()
+            if bad_close or bad_open:
+                tag = "strong" if marker == "**" else "em"
+                return f"{before}<{tag}>{inner}</{tag}>{after}"
+            return m.group(0)
+        text = re.sub(r"(^|.)(\*\*)(?!\s)(.+?)(?<!\s)\*\*(.|$)", repl, text)
+        return text
+
+    def close_emphasis(self, marker):
+        """Wrap the text since the matching open tag in `marker`.
+
+        Whitespace is moved outside the markers (CommonMark won't treat
+        `** text **` as emphasis), and empty/whitespace-only emphasis, which
+        LinkedIn produces around &nbsp;, is dropped.
+        """
+        start = self.emph.pop()
+        inner = "".join(self.buf[start + 1:])
+        del self.buf[start:]
+        core = inner.strip(" \xa0\t\n")
+        if not core:
+            self.buf.append(inner.replace("\xa0", " ") and " " if inner else "")
+            return
+        lead = " " if inner[:1] in (" ", "\xa0") else ""
+        trail = " " if inner[-1:] in (" ", "\xa0") else ""
+        self.buf.append(f"{lead}{marker}{core}{marker}{trail}")
+
     def flush(self, prefix=""):
         text = "".join(self.buf)
         self.buf = []
         text = text.replace("\xa0", " ")
         text = re.sub(r"[ \t]+", " ", text)
-        text = re.sub(r"\*\*\s*\*\*", "", text)       # empty bold from &nbsp;
-        text = re.sub(r"(?<!\*)\*\s*\*(?!\*)", "", text)  # empty italics
         text = text.strip()
         if not text:
             return
+        text = self.fix_flanking(text)
         if not prefix:
             # Escape characters that would start a Markdown block.
             text = re.sub(r"^(#{1,6}\s|[-+]\s|>)", r"\\\1", text)
@@ -119,10 +156,9 @@ class Converter(HTMLParser):
         if tag == "br":
             self.buf.append("  \n")
             return
-        if tag in ("strong", "b"):
-            self.buf.append("**")
-        elif tag in ("em", "i"):
-            self.buf.append("*")
+        if tag in ("strong", "b", "em", "i"):
+            self.emph.append(len(self.buf))
+            self.buf.append("")  # placeholder for the opening marker
         elif tag == "a":
             self.link = a.get("href", "")
             self.buf.append("[")
@@ -147,10 +183,8 @@ class Converter(HTMLParser):
             if self.lists:
                 self.lists.pop()
             return
-        if tag in ("strong", "b"):
-            self.buf.append("**")
-        elif tag in ("em", "i"):
-            self.buf.append("*")
+        if tag in ("strong", "b", "em", "i") and self.emph:
+            self.close_emphasis("**" if tag in ("strong", "b") else "*")
         elif tag == "a":
             self.buf.append(f"]({self.link})" if self.link else "]")
             self.link = None

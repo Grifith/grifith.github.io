@@ -48,6 +48,12 @@ export default function (eleventyConfig) {
   // Absolute URL helper for share links and feeds.
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
 
+  // Featured LinkedIn links that aren't (yet) republished on the blog.
+  eleventyConfig.addFilter("notOnBlog", (items = [], posts = []) => {
+    const onBlog = new Set(posts.map((p) => (p.data.originalUrl || "").replace(/\/$/, "")));
+    return items.filter((i) => !onBlog.has(i.url.replace(/\/$/, "")));
+  });
+
   // Other posts, excluding the current one (fallback for "Related reading").
   eleventyConfig.addFilter("otherPosts", (posts = [], currentUrl) =>
     posts.filter((p) => p.url !== currentUrl)
