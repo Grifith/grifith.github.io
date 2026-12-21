@@ -1,4 +1,5 @@
 // Eleventy configuration: reads from src/, writes static files to _site/.
+import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 const WORDS_PER_MINUTE = 230;
 
 function stripHtml(html = "") {
@@ -8,6 +9,20 @@ function stripHtml(html = "") {
 }
 
 export default function (eleventyConfig) {
+  // Atom feed of published posts at /feed.xml (drafts are already excluded).
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "atom",
+    outputPath: "/feed.xml",
+    collection: { name: "feedPosts", limit: 20 },
+    metadata: {
+      language: "en",
+      title: "Grifith Mathew",
+      subtitle: "Data platforms, AI systems and agentic engineering.",
+      base: "https://grifithmathew.com/",
+      author: { name: "Grifith Mathew" },
+    },
+  });
+
   // Static assets (CSS, SVG diagrams, images) are copied as-is.
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
@@ -21,6 +36,11 @@ export default function (eleventyConfig) {
   // All Markdown files in src/posts, newest first.
   eleventyConfig.addCollection("posts", (collectionApi) =>
     collectionApi.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date)
+  );
+
+  // Oldest first: the feed plugin reverses this itself (newest entry first).
+  eleventyConfig.addCollection("feedPosts", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/posts/*.md").sort((a, b) => a.date - b.date)
   );
 
   // Dates are written as plain YYYY-MM-DD in front matter, so format in UTC

@@ -39,15 +39,12 @@
   </section>
 
   <section class="newsletter" aria-labelledby="newsletter-heading">
-    <h2 id="newsletter-heading">Get new posts by email</h2>
-    <p class="muted">No spam, just the occasional essay. Unsubscribe anytime.</p>
-    {#- Placeholder: point `action` at your newsletter provider (e.g. Buttondown) when ready. #}
-    <form class="newsletter-form" action="#" method="post" onsubmit="return false;">
-      <label class="visually-hidden" for="newsletter-email">Email address</label>
-      <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-      <button type="submit" disabled title="Newsletter coming soon">Subscribe</button>
-    </form>
-    <p class="form-note muted">Newsletter coming soon.</p>
+    <h2 id="newsletter-heading">Get new posts</h2>
+    <p class="muted">I write <em>Learn, Share, Grow</em>, a fortnightly newsletter on LinkedIn about data platforms, AI systems and the science behind them.</p>
+    <p class="subscribe-actions">
+      <a class="btn btn-primary" href="{{ site.author.newsletter }}" rel="noopener">Subscribe on LinkedIn</a>
+      <a class="btn btn-secondary" href="/feed.xml">RSS feed</a>
+    </p>
   </section>
 
 </footer>

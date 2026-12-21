@@ -16,6 +16,7 @@
   <meta property="og:url" content="{{ canonical }}">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -26,7 +27,7 @@
   </main>
   <footer class="site-footer container">
     <p><strong>Views are my own</strong> and don't represent my employer.</p>
-    <p>© {{ year }} {{ site.author.name }} · <a href="{{ site.author.linkedin }}" rel="me">LinkedIn</a> · <a href="{{ site.author.github }}" rel="me">GitHub</a> · Built with <a href="https://www.11ty.dev/">Eleventy</a></p>
+    <p>© {{ year }} {{ site.author.name }} · <a href="{{ site.author.linkedin }}" rel="me">LinkedIn</a> · <a href="{{ site.author.github }}" rel="me">GitHub</a> · <a href="/feed.xml">RSS</a> · Built with <a href="https://www.11ty.dev/">Eleventy</a></p>
   </footer>
 </body>
 </html>

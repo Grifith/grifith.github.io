@@ -507,30 +507,23 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 .author-bio { color: var(--muted); line-height: 1.55; }
 .author-links { font-size: 0.9rem; }
 
-.newsletter p { margin: 0 0 0.75rem; }
-.newsletter-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.newsletter-form input {
-  flex: 1 1 14rem;
-  min-width: 0;
-  font: inherit;
-  padding: 0.55rem 0.8rem;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.newsletter-form button {
-  font: inherit;
-  font-weight: 600;
+.newsletter p { margin: 0 0 0.9rem; }
+.subscribe-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
   padding: 0.55rem 1.1rem;
-  color: var(--bg);
-  background: var(--text);
-  border: 0;
   border-radius: 8px;
-  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid transparent;
 }
-.newsletter-form button:disabled { opacity: 0.55; cursor: not-allowed; }
-.form-note { font-size: 0.85rem; margin-top: 0.5rem; }
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { background: var(--accent); color: #fff; }
+.btn-secondary { border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Site footer ---------- */
 
