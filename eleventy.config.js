@@ -1,5 +1,7 @@
 // Eleventy configuration: reads from src/, writes static files to _site/.
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 const WORDS_PER_MINUTE = 230;
 
 function stripHtml(html = "") {
@@ -60,6 +62,12 @@ export default function (eleventyConfig) {
     const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
     return `${minutes} min read`;
   });
+
+  // Fingerprint for the stylesheet URL: changes whenever style.css changes,
+  // so browsers never combine new HTML with a stale cached stylesheet.
+  eleventyConfig.addGlobalData("cssVersion", () =>
+    createHash("sha256").update(readFileSync("src/assets/css/style.css")).digest("hex").slice(0, 10)
+  );
 
   eleventyConfig.addGlobalData("year", () => new Date().getUTCFullYear());
 
