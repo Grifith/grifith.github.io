@@ -1,0 +1,18 @@
+<ul class="post-cards">
+  {%- for post in postList %}
+  <li class="post-card">
+    <a href="{{ post.url }}">
+      <span class="post-card-media">
+        {%- if post.data.cover %}
+        <img src="{{ post.data.cover }}" alt="" loading="lazy" width="640" height="360">
+        {%- endif %}
+      </span>
+      <span class="post-card-body">
+        {%- if post.data.series %}<span class="post-card-series">{{ post.data.series }}</span>{% endif %}
+        <span class="post-card-title">{{ post.data.title }}</span>
+        <span class="post-card-meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · {{ post.content | readingTime }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

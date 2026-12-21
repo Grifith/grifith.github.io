@@ -38,21 +38,21 @@ permalink: /
 
   <p>I build with the awareness that modern AI is powerful but unstable, prone to hallucinations, drift, and emergent edge cases. Reliability does not come from optimism; it comes from disciplined engineering and continuous verification.</p>
 
-  <p class="focus"><span class="focus-label">Focus areas</span>
-    Cloud-native AI infrastructure and data platforms ·
-    Production LLM systems (RAG, orchestration, world models, evaluation) ·
-    Knowledge stores and semantic graphs ·
-    Real-time personalization ·
-    MLOps and observability
-  </p>
+</section>
+
+<section class="skills-map" aria-labelledby="map-heading">
+  <h2 id="map-heading" class="section-heading">What I work on</h2>
+  <div class="skills-map-frame">
+    {% include "partials/skills-map.svg" %}
+  </div>
 </section>
 
 {%- if collections.posts.length %}
 <section class="recent" aria-labelledby="recent-heading">
-  <h2 id="recent-heading" class="section-heading">Latest posts</h2>
-  {%- set postList = collections.posts | limit(5) %}
-  {% include "partials/post-list.njk" %}
-  {%- if collections.posts.length > 5 %}<p><a href="/blog/">All posts →</a></p>{% endif %}
+  <h2 id="recent-heading" class="section-heading">Latest writing</h2>
+  {%- set postList = collections.posts | limit(6) %}
+  {% include "partials/post-cards.njk" %}
+  {%- if collections.posts.length > 6 %}<p class="all-posts"><a href="/blog/">All {{ collections.posts.length }} posts →</a></p>{% endif %}
 </section>
 {%- endif %}
 
