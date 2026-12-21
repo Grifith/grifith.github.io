@@ -52,6 +52,7 @@ html {
 
 body {
   margin: 0;
+  overflow-wrap: break-word;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-serif);
@@ -193,15 +194,125 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 
 /* ---------- Home & post lists ---------- */
 
-.intro { margin-bottom: 2.5rem; }
-.intro h1 { margin-bottom: 0.3em; }
-.intro-links {
-  display: flex;
-  gap: 0.6rem;
-  font-family: var(--font-sans);
-  font-size: 0.98rem;
-  margin: 0;
+/* Landing hero (homepage) */
+.hero {
+  text-align: center;
+  padding-block: 1rem 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border);
 }
+.hero-avatar {
+  display: block;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+.hero-name {
+  margin: 0 0 0.35em;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+}
+.hero-tagline {
+  margin: 0 auto 1.25rem;
+  max-width: 34rem;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+.hero-links li + li { margin-top: 0; }
+.hero-links li + li::before {
+  content: "·";
+  color: var(--muted);
+  margin: 0 0.75rem;
+}
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.hero-links a:hover { color: var(--accent); }
+.hero-links svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bio { margin-bottom: 3rem; }
+.focus {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+}
+.focus-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.recent { margin-bottom: 3rem; }
+
+/* Featured on LinkedIn: compact cards */
+.featured-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+.featured-list li + li { margin-top: 0; }
+.featured-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+.featured-list a:hover { border-color: var(--accent); }
+.featured-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.featured-meta {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.more-note { font-size: 0.95rem; }
 
 .section-heading {
   font-size: 0.8rem;
@@ -376,14 +487,16 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
   font-size: 0.88rem;
   color: var(--muted);
 }
-.site-footer p { margin: 0; }
+.site-footer p { margin: 0 0 0.35rem; }
 .site-footer a { color: var(--muted); }
 
 /* ---------- Small screens ---------- */
 
 @media (max-width: 520px) {
   body { font-size: 1.06rem; }
-  .nav-links { gap: 0.9rem; }
+  .nav { flex-wrap: wrap; row-gap: 0.4rem; }
+  .nav-links { gap: 0.9rem; flex-wrap: wrap; font-size: 0.92rem; }
+  .hero-links li + li::before { margin: 0 0.5rem; }
   .author-card { flex-direction: column; }
 }
 

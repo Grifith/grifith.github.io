@@ -1,32 +1,35 @@
 {
-  "title": "Grifith",
-  "description": "Notes on software engineering, data platforms and working well with AI agents.",
+  "title": "Grifith Mathew",
+  "description": "Data Platform Architect. I design and ship end-to-end data and AI systems that turn promising ideas into reliable, revenue-generating production solutions.",
   "url": "https://grifithmathew.com",
   "language": "en",
   "author": {
-    "name": "Grifith",
+    "name": "Grifith Mathew",
     "github": "https://github.com/Grifith",
-    "avatar": "https://github.com/Grifith.png?size=160",
-    "bio": "Software engineer writing about data platforms, agentic engineering and the craft of building systems people can understand.",
-    "linkedin": "https://www.linkedin.com/in/grifith-mathew/"
+    "avatar": "https://github.com/Grifith.png?size=256",
+    "bio": "Data Platform Architect. I design and ship end-to-end data and AI systems that turn promising ideas into reliable, revenue-generating production solutions.",
+    "linkedin": "https://www.linkedin.com/in/grifith-mathew/",
+    "headline": "Data Platform Architect \u00b7 Reliability & Production Impact \u00b7 MLOps \u00b7 Agentic Engineering",
+    "newsletter": "https://www.linkedin.com/newsletters/7296981362241142784/"
   },
   "nav": [
-    {
-      "label": "Home",
-      "url": "/"
-    },
     {
       "label": "Blog",
       "url": "/blog/"
     },
     {
-      "label": "GitHub",
-      "url": "https://github.com/Grifith",
+      "label": "Newsletter",
+      "url": "https://www.linkedin.com/newsletters/7296981362241142784/",
       "external": true
     },
     {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/grifith-mathew/",
+      "external": true
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Grifith",
       "external": true
     }
   ]
