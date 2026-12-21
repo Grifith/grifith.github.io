@@ -14,6 +14,8 @@
   --code-bg: #f1eee6;
   --tldr-bg: #fff4dc;
   --tldr-border: #e5b453;
+  --name-from: #c2701a;
+  --name-to: #c4452f;
 
   --font-serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -38,6 +40,8 @@
     --code-bg: #1f2226;
     --tldr-bg: #2a2416;
     --tldr-border: #8a6a24;
+    --name-from: #f2a64b;
+    --name-to: #f0806a;
   }
 }
 
@@ -216,17 +220,24 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 }
 .intro { margin-top: 2.25rem; }
 .intro-name {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.45rem;
   font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 7vw, 4.6rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  /* amber → coral, the coloured-pencil accents from the banner */
+  color: var(--name-to);
+  background: linear-gradient(90deg, var(--name-from), var(--name-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
 }
 .intro-tagline {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.4rem;
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: var(--muted);
   line-height: 1.45;
 }
