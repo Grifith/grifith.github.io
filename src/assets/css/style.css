@@ -196,32 +196,24 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 
 /* Landing hero (homepage) */
 .hero { padding-block: 0 1rem; margin-bottom: 2.5rem; }
-/* Banner + portrait row and the intro share one width: wider than the text
-   column, never wider than the screen */
-.hero-top, .intro {
+/* Banner and intro share one width: wider than the text column, never wider than the screen */
+.hero-banner, .intro {
   width: min(960px, calc(100vw - 2 * var(--gutter)));
   position: relative;
   left: 50%;
   transform: translateX(-50%);
 }
-/* 4fr : 1fr with a 4:1 banner and a square photo gives both the same height */
-.hero-top {
-  display: grid;
-  grid-template-columns: 4fr 1fr;
-  gap: 14px;
-  align-items: stretch;
-}
-.hero-banner, .hero-photo {
+.hero-banner {
   display: block;
-  width: 100%;
-  height: 100%;
   max-width: none;
+  height: auto;
+  aspect-ratio: 2400 / 750;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: 14px;
   border: 1px solid var(--border);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  background: #f6f1e5;
 }
-.hero-banner { aspect-ratio: 1400 / 350; }
-.hero-photo { aspect-ratio: 1 / 1; object-position: center 30%; }
 .intro { margin-top: 2.25rem; }
 .intro-name {
   margin: 0 0 0.6rem;
@@ -241,16 +233,7 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 .intro-text p { font-family: var(--font-sans); font-size: 1.04rem; line-height: 1.72; margin: 0 0 1rem; }
 .intro-text .intro-lead { font-size: 1.2rem; color: var(--text); font-weight: 500; line-height: 1.55; }
 @media (max-width: 720px) {
-  .hero-top { grid-template-columns: 1fr; }
-  .hero-photo {
-    width: 112px; height: 112px;
-    border-radius: 50%;
-    margin: -56px 0 0 16px;     /* small circle overlapping the banner's bottom-left */
-    border: 4px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--border);
-    position: relative;
-  }
-  .intro { margin-top: 1rem; }
+  .intro { margin-top: 1.25rem; }
 }
 
 /* Skills constellation map: wider than the text column, like the banner */
