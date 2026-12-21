@@ -427,7 +427,7 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
 .post-item-summary { margin: 0; color: var(--muted); }
 
 /* Align to banner width */
-.nav.container { max-width: calc(960px + 2 * var(--gutter)); }
+.nav.container, .site-footer.container { max-width: calc(960px + 2 * var(--gutter)); }
 .skills-map > .section-heading,
 .recent > .section-heading,
 .recent > .all-posts {
