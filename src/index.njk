@@ -4,40 +4,17 @@ permalink: /
 ---
 <section class="hero" aria-labelledby="hero-name">
   <img class="hero-banner" src="/assets/images/banner.svg" alt="" width="1400" height="350" fetchpriority="high">
-  <img class="hero-avatar" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="128" height="128">
-  <h1 id="hero-name" class="hero-name">{{ site.author.name }}</h1>
-  <p class="hero-tagline">{{ site.author.headline }}</p>
-  <ul class="hero-links" aria-label="Elsewhere">
-    <li>
-      <a href="{{ site.author.linkedin }}" rel="me noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-    </li>
-    <li>
-      <a href="{{ site.author.github }}" rel="me noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-    </li>
-    <li>
-      <a href="{{ site.author.newsletter }}" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-        Newsletter
-      </a>
-    </li>
-  </ul>
-</section>
-
-<section class="bio" aria-label="About me">
-  <p class="lead">I design and ship end-to-end data and AI systems that turn promising ideas into reliable, revenue-generating production solutions.</p>
-
-  <p>I work at the boundary where invention meets innovation, where stochastic reasoning systems, reinforcement learning agents, and emerging world models collide with real-world constraints like cost, latency, drift, and the inherent instability of today’s AI systems. I stay close to the frontier but build only what can survive in production.</p>
-
-  <p>Grounded in first-principles thinking from math and physics, I engineer the reliability layer: agentic workflows, evaluation frameworks, and failure-aware designs spanning embeddings, orchestration, and cloud-native infrastructure. I treat data, models, and infrastructure as one integrated system, designing across the full lifecycle from blank page to high-throughput pipelines processing millions of events per day with millisecond-level latency for real-time decisions and personalization. My focus is durability: systems that are observable, cost-efficient, extensible, and clearly owned.</p>
-
-  <p>I build with the awareness that modern AI is powerful but unstable, prone to hallucinations, drift, and emergent edge cases. Reliability does not come from optimism; it comes from disciplined engineering and continuous verification.</p>
-
+  <div class="intro">
+    <div class="intro-text">
+      <h1 id="hero-name" class="intro-name">{{ site.author.name }}</h1>
+      <p class="intro-tagline">{{ site.author.headline }}</p>
+      <p class="intro-lead">I design and ship end-to-end data and AI systems that turn promising ideas into reliable, revenue-generating production solutions.</p>
+      <p>I work at the boundary where invention meets innovation, where stochastic reasoning systems, reinforcement learning agents, and emerging world models collide with real-world constraints like cost, latency, drift, and the inherent instability of today’s AI systems. I stay close to the frontier but build only what can survive in production.</p>
+      <p>Grounded in first-principles thinking from math and physics, I engineer the reliability layer: agentic workflows, evaluation frameworks, and failure-aware designs spanning embeddings, orchestration, and cloud-native infrastructure. I treat data, models, and infrastructure as one integrated system, designing across the full lifecycle from blank page to high-throughput pipelines processing millions of events per day with millisecond-level latency for real-time decisions and personalization. My focus is durability: systems that are observable, cost-efficient, extensible, and clearly owned.</p>
+      <p>I build with the awareness that modern AI is powerful but unstable, prone to hallucinations, drift, and emergent edge cases. Reliability does not come from optimism; it comes from disciplined engineering and continuous verification.</p>
+    </div>
+    <img class="intro-photo" src="{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="256" height="256">
+  </div>
 </section>
 
 <section class="skills-map" aria-labelledby="map-heading">
