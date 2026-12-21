@@ -12,6 +12,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
 
+  // Drafts (front matter `draft: true`) appear in `npm start` previews but are
+  // left out of production builds entirely (no page, no collection entry).
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+    if (data.draft && process.env.ELEVENTY_RUN_MODE === "build" && !process.env.DRAFTS) return false;
+  });
+
   // All Markdown files in src/posts, newest first.
   eleventyConfig.addCollection("posts", (collectionApi) =>
     collectionApi.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date)

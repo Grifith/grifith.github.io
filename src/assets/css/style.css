@@ -392,6 +392,43 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
   vertical-align: 0.15em;
 }
 
+.draft-badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.post-series {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.post-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 0 0 1.5rem;
+}
+.origin-note {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 1.75rem;
+}
+.post-content figure img { border-radius: 6px; }
+
 /* Diagrams: inline <svg> or <img src="*.svg"> inside a <figure> */
 .post-content figure { margin: 2.25rem 0; }
 .post-content figure.diagram {

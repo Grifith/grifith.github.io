@@ -3,6 +3,8 @@ layout: base.njk
 ---
 <article class="post">
   <header class="post-header">
+    {%- if draft %}<p class="draft-badge">Draft · not published</p>{% endif %}
+    {%- if series %}<p class="post-series">{{ series }}</p>{% endif %}
     <h1 class="post-title">{{ title }}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
@@ -15,7 +17,15 @@ layout: base.njk
     </p>
   </header>
 
-  {%- set lead = tldr or summary %}
+  {%- if cover %}
+  <img class="post-cover" src="{{ cover }}" alt="" loading="eager">
+  {%- endif %}
+
+  {%- if originalUrl %}
+  <p class="origin-note">Originally published on <a href="{{ originalUrl }}" rel="noopener">LinkedIn</a>{% if series %} in my newsletter <em>{{ series }}</em>{% endif %}.</p>
+  {%- endif %}
+
+  {%- set lead = tldr %}
   {%- if lead %}
   <aside class="tldr" aria-label="TL;DR">
     <p><strong><span class="tldr-label">TL;DR</span> {{ lead }}</strong></p>

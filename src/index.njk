@@ -47,12 +47,14 @@ permalink: /
   </p>
 </section>
 
+{%- if collections.posts.length %}
 <section class="recent" aria-labelledby="recent-heading">
   <h2 id="recent-heading" class="section-heading">Latest posts</h2>
   {%- set postList = collections.posts | limit(5) %}
   {% include "partials/post-list.njk" %}
   {%- if collections.posts.length > 5 %}<p><a href="/blog/">All posts →</a></p>{% endif %}
 </section>
+{%- endif %}
 
 <section class="featured" aria-labelledby="featured-heading">
   <h2 id="featured-heading" class="section-heading">Featured on LinkedIn</h2>
