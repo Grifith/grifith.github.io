@@ -1,0 +1,30 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ content | readingTime }}</span>
+      {%- if tags %}
+      <span aria-hidden="true">·</span>
+      <span class="post-tags">{% for tag in tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
+      {%- endif %}
+    </p>
+  </header>
+
+  {%- set lead = tldr or summary %}
+  {%- if lead %}
+  <aside class="tldr" aria-label="TL;DR">
+    <p><strong><span class="tldr-label">TL;DR</span> {{ lead }}</strong></p>
+  </aside>
+  {%- endif %}
+
+  <div class="post-content">
+    {{ content | safe }}
+  </div>
+
+  {% include "partials/post-footer.njk" %}
+</article>

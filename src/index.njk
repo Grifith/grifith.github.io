@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /
+---
+<section class="intro">
+  <h1>Hi, I'm {{ site.author.name }}.</h1>
+  <p class="lead">{{ site.description }}</p>
+</section>
+
+<section aria-labelledby="recent-heading">
+  <h2 id="recent-heading" class="section-heading">Recent posts</h2>
+  {%- set postList = collections.posts | limit(10) %}
+  {% include "partials/post-list.njk" %}
+  <p><a href="/blog/">All posts →</a></p>
+</section>

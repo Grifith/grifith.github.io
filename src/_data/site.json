@@ -1,0 +1,17 @@
+{
+  "title": "Grifith",
+  "description": "Notes on software engineering, data platforms and working well with AI agents.",
+  "url": "https://grifith.github.io",
+  "language": "en",
+  "author": {
+    "name": "Grifith",
+    "github": "https://github.com/Grifith",
+    "avatar": "https://github.com/Grifith.png?size=160",
+    "bio": "Software engineer writing about data platforms, agentic engineering and the craft of building systems people can understand."
+  },
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Blog", "url": "/blog/" },
+    { "label": "GitHub", "url": "https://github.com/Grifith", "external": true }
+  ]
+}

@@ -1,0 +1,61 @@
+// Eleventy configuration: reads from src/, writes static files to _site/.
+const WORDS_PER_MINUTE = 230;
+
+function stripHtml(html = "") {
+  return String(html)
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+}
+
+export default function (eleventyConfig) {
+  // Static assets (CSS, SVG diagrams, images) are copied as-is.
+  eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
+
+  // All Markdown files in src/posts, newest first.
+  eleventyConfig.addCollection("posts", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date)
+  );
+
+  // Dates are written as plain YYYY-MM-DD in front matter, so format in UTC
+  // to avoid off-by-one days in other time zones.
+  eleventyConfig.addFilter("readableDate", (date) =>
+    new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date)
+  );
+  eleventyConfig.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
+
+  eleventyConfig.addFilter("readingTime", (content) => {
+    const words = stripHtml(content).split(/\s+/).filter(Boolean).length;
+    const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+    return `${minutes} min read`;
+  });
+
+  eleventyConfig.addGlobalData("year", () => new Date().getUTCFullYear());
+
+  eleventyConfig.addFilter("limit", (arr = [], n = 5) => arr.slice(0, n));
+
+  // Absolute URL helper for share links and feeds.
+  eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
+
+  // Other posts, excluding the current one (fallback for "Related reading").
+  eleventyConfig.addFilter("otherPosts", (posts = [], currentUrl) =>
+    posts.filter((p) => p.url !== currentUrl)
+  );
+
+  return {
+    dir: {
+      input: "src",
+      output: "_site",
+      includes: "_includes",
+      data: "_data",
+    },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+    templateFormats: ["md", "njk", "html"],
+  };
+}

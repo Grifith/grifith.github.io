@@ -1,0 +1,53 @@
+{%- set postUrl = page.url | absoluteUrl(site.url) %}
+<footer class="post-footer">
+
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related reading</h2>
+    <ul>
+      {%- if related and related.length %}
+        {%- for item in related %}
+        <li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.note %} <span class="muted">— {{ item.note }}</span>{% endif %}</li>
+        {%- endfor %}
+      {%- else %}
+        {%- for p in collections.posts | otherPosts(page.url) | limit(3) %}
+        <li><a href="{{ p.url }}">{{ p.data.title }}</a></li>
+        {%- else %}
+        <li class="muted">More posts coming soon.</li>
+        {%- endfor %}
+      {%- endif %}
+    </ul>
+  </section>
+
+  <section class="share" aria-labelledby="share-heading">
+    <h2 id="share-heading">Share</h2>
+    <ul class="share-links">
+      <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ postUrl | urlencode }}" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="https://twitter.com/intent/tweet?url={{ postUrl | urlencode }}&amp;text={{ title | urlencode }}" rel="noopener" target="_blank">X</a></li>
+      <li><a href="https://bsky.app/intent/compose?text={{ (title + ' ' + postUrl) | urlencode }}" rel="noopener" target="_blank">Bluesky</a></li>
+      <li><a href="https://news.ycombinator.com/submitlink?u={{ postUrl | urlencode }}&amp;t={{ title | urlencode }}" rel="noopener" target="_blank">Hacker News</a></li>
+      <li><a href="mailto:?subject={{ title | urlencode }}&amp;body={{ postUrl | urlencode }}">Email</a></li>
+    </ul>
+  </section>
+
+  <section class="author-card" aria-label="About the author">
+    <img class="author-avatar" src="{{ site.author.avatar }}" alt="" width="64" height="64" loading="lazy">
+    <div>
+      <p class="author-name"><a href="{{ site.author.github }}" rel="me">{{ site.author.name }}</a></p>
+      <p class="author-bio">{{ site.author.bio }}</p>
+      <p class="author-links"><a href="{{ site.author.github }}" rel="me">github.com/Grifith</a></p>
+    </div>
+  </section>
+
+  <section class="newsletter" aria-labelledby="newsletter-heading">
+    <h2 id="newsletter-heading">Get new posts by email</h2>
+    <p class="muted">No spam, just the occasional essay. Unsubscribe anytime.</p>
+    {#- Placeholder: point `action` at your newsletter provider (e.g. Buttondown) when ready. #}
+    <form class="newsletter-form" action="#" method="post" onsubmit="return false;">
+      <label class="visually-hidden" for="newsletter-email">Email address</label>
+      <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit" disabled title="Newsletter coming soon">Subscribe</button>
+    </form>
+    <p class="form-note muted">Newsletter coming soon.</p>
+  </section>
+
+</footer>
