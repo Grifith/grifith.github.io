@@ -6,7 +6,7 @@ draft: false
 templateEngineOverride: md
 series: "Learn, Share, Grow"
 originalUrl: "https://www.linkedin.com/pulse/from-attention-finesse-unpacking-mind-transformer-grifith-mathew-ggtbe"
-cover: "/assets/images/posts/from-attention-to-finesse/cover.jpg"
+cover: "/assets/images/posts/from-attention-to-finesse/cover.svg"
 ---
 
 “Like the mind chasing meaning, a thought first blooms wide —stretching its limbs to explore every possibility. Then, shaped by intuition and insight, it sharpens. Finally, it returns home distilled, a single spark from a forest of wonder — just as a transformer expands, activates, and refines”

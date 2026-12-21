@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="t d">
+<title id="t">Cartoon: Heraclitus standing in a river as schema tablets float past</title><desc id="d">The philosopher Heraclitus, in a toga, stands knee-deep in a river while stone tablets labelled schema v1, v2 and v3 drift past, each with numbered fields. He says: You can never read the same schema twice. A fish adds: Relax, the tag numbers still match. Caption: Schema evolution.</desc>
+<style>.hand{font-family:"Chalkboard SE", "Marker Felt", "Comic Sans MS", "Comic Neue", cursive;fill:#1d1b24} .cap{font-family:"Chalkboard SE", "Marker Felt", "Comic Sans MS", "Comic Neue", cursive;fill:#1d1b24;font-size:30px} .tiny{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#1d1b24}</style>
+<rect width="1280" height="720" fill="#eaf4ff"/>
+<path d="M0 260 Q200 200 400 250 T800 240 T1280 230 L1280 330 L0 330 Z" fill="#b9dca6" stroke="#1d1b24" stroke-width="4"/>
+<rect x="0" y="320" width="1280" height="400" fill="#8cc8f2"/>
+<path d="M0 322 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0 q30.0 6 60 0 q30.0 -6 60 0" fill="none" stroke="#1d1b24" stroke-width="4" opacity="1" stroke-linecap="round"/>
+<path d="M0 390 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+<path d="M0 470 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+<path d="M0 560 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+<path d="M0 640 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0 q50.0 -8 100 0 q50.0 8 100 0" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+<g transform="rotate(-6 200 420.0)">
+<path d="M90 380 Q90 360 110 360 H290 Q310 360 310 380 V480 H90 Z" fill="#d9d4c7" stroke="#1d1b24" stroke-width="4"/>
+<text x="200" y="398" text-anchor="middle" class="hand" font-size="24">schema v1</text>
+<text x="114" y="430" class="tiny" font-size="17" font-weight="600">1  user_name</text>
+<text x="114" y="460" class="tiny" font-size="17" font-weight="600">2  fav_number</text>
+</g>
+<g transform="rotate(4 450 545.0)">
+<path d="M340 490 Q340 470 360 470 H540 Q560 470 560 490 V620 H340 Z" fill="#d9d4c7" stroke="#1d1b24" stroke-width="4"/>
+<text x="450" y="508" text-anchor="middle" class="hand" font-size="24">schema v2</text>
+<text x="364" y="540" class="tiny" font-size="17" font-weight="600">1  user_name</text>
+<text x="364" y="570" class="tiny" font-size="17" font-weight="600">2  fav_number</text>
+<text x="364" y="600" class="tiny" font-size="17" font-weight="600">3  interests</text>
+</g>
+<g transform="rotate(-3 1010 475.0)">
+<path d="M900 420 Q900 400 920 400 H1100 Q1120 400 1120 420 V550 H900 Z" fill="#d9d4c7" stroke="#1d1b24" stroke-width="4"/>
+<text x="1010" y="438" text-anchor="middle" class="hand" font-size="24">schema v3</text>
+<text x="924" y="470" class="tiny" font-size="17" font-weight="600">1  user_name</text>
+<text x="924" y="500" class="tiny" font-size="17" font-weight="600">3  interests</text>
+<text x="924" y="530" class="tiny" font-size="17" font-weight="600">4  email</text>
+</g>
+<path d="M600 520 Q590 380 660 360 Q730 380 720 520 Z" fill="#ffffff" stroke="#1d1b24" stroke-width="4" stroke-linejoin="round"/>
+<path d="M610 390 L700 500" stroke="#c9b6ff" stroke-width="16" opacity=".8"/>
+<circle cx="660" cy="310" r="44" fill="#f1c7a3" stroke="#1d1b24" stroke-width="4"/>
+<path d="M618 318 Q620 400 660 400 Q700 400 702 318 Q660 346 618 318 Z" fill="#ffffff" stroke="#1d1b24" stroke-width="3"/>
+<path d="M620 290 Q660 254 700 290" fill="none" stroke="#8ec7a8" stroke-width="10" stroke-linecap="round"/>
+<circle cx="645" cy="308" r="4" fill="#1d1b24"/>
+<circle cx="675" cy="308" r="4" fill="#1d1b24"/>
+<path d="M600 470 l-50 -60 M720 470 l60 -40" stroke="#1d1b24" stroke-width="7" stroke-linecap="round"/>
+<path d="M570 520 Q660 545 750 520" fill="none" stroke="#ffffff" stroke-width="5"/>
+<path d="M622 168 L640 300 L658 168 Z" fill="#ffffff" stroke="#1d1b24" stroke-width="4" stroke-linejoin="round"/>
+<rect x="380" y="50" width="560" height="120" rx="40" fill="#ffffff" stroke="#1d1b24" stroke-width="4"/>
+<path d="M624 168 L656 168" stroke="#ffffff" stroke-width="6"/>
+<text x="660.0" y="101" text-anchor="middle" class="hand" font-size="32">You can never read</text>
+<text x="660.0" y="141" text-anchor="middle" class="hand" font-size="32">the same schema twice.</text>
+<path d="M1080 560 q50 -40 100 0 q-50 40 -100 0 z" fill="#ffc46b" stroke="#1d1b24" stroke-width="4"/>
+<path d="M1180 560 l30 -22 v44 z" fill="#ffc46b" stroke="#1d1b24" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1106" cy="554" r="5" fill="#1d1b24"/>
+<path d="M1072 308 L1090 535 L1108 308 Z" fill="#ffffff" stroke="#1d1b24" stroke-width="4" stroke-linejoin="round"/>
+<rect x="920" y="210" width="320" height="100" rx="40" fill="#ffffff" stroke="#1d1b24" stroke-width="4"/>
+<path d="M1074 308 L1106 308" stroke="#ffffff" stroke-width="6"/>
+<text x="1080.0" y="254" text-anchor="middle" class="hand" font-size="23">Relax, the tag</text>
+<text x="1080.0" y="282" text-anchor="middle" class="hand" font-size="23">numbers still match.</text>
+<text x="640.0" y="684" text-anchor="middle" class="cap">Schema evolution: everything flows, the tags stay put.</text>
+<rect x="14" y="14" width="1252" height="692" rx="10" fill="none" stroke="#1d1b24" stroke-width="6"/>
+</svg>

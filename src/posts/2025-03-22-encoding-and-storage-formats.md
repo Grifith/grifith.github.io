@@ -6,7 +6,7 @@ draft: false
 templateEngineOverride: md
 series: "Learn, Share, Grow"
 originalUrl: "https://www.linkedin.com/pulse/encoding-storage-formats-grifith-mathew-dr7ie"
-cover: "/assets/images/posts/encoding-and-storage-formats/cover.jpg"
+cover: "/assets/images/posts/encoding-and-storage-formats/cover.svg"
 ---
 
 ## Avro

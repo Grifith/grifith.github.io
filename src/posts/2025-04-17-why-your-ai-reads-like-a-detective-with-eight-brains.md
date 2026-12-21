@@ -6,7 +6,7 @@ draft: false
 templateEngineOverride: md
 series: "Learn, Share, Grow"
 originalUrl: "https://www.linkedin.com/pulse/why-your-ai-reads-like-detective-eight-brains-grifith-mathew-zkkie"
-cover: "/assets/images/posts/why-your-ai-reads-like-a-detective-with-eight-brains/cover.jpg"
+cover: "/assets/images/posts/why-your-ai-reads-like-a-detective-with-eight-brains/cover.svg"
 ---
 
 ### "The 'laughing head' emerges! Finally, an AI that gets me... or at least, gets something"

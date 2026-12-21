@@ -6,7 +6,7 @@ draft: false
 templateEngineOverride: md
 series: "Learn, Share, Grow"
 originalUrl: "https://www.linkedin.com/pulse/encoding-schema-evolution-adapting-change-grifith-mathew-n8ohe"
-cover: "/assets/images/posts/encoding-and-schema-evolution/cover.jpg"
+cover: "/assets/images/posts/encoding-and-schema-evolution/cover.svg"
 ---
 
 "No man ever steps in the same river twice, for it's not the same river and he's not the same man.”- Heraclitus
