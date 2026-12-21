@@ -207,7 +207,7 @@ th, td { text-align: left; padding: 0.5em 0.6em; border-bottom: 1px solid var(--
   width: min(960px, calc(100vw - 2 * var(--gutter)));
   max-width: none;
   height: auto;
-  aspect-ratio: 1400 / 349;
+  aspect-ratio: 1400 / 350;
   object-fit: cover;
   position: relative;
   left: 50%;
