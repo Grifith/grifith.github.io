@@ -25,7 +25,7 @@
 <line x1="505" y1="420" x2="494" y2="432" stroke="#1d1b24" stroke-width="6" stroke-linecap="round"/>
 <!-- speech bubble -->
 <path d="M720 170 h330 q24 0 24 24 v70 q0 24 -24 24 h-260 l-60 50 l20 -50 h-30 q-24 0 -24 -24 v-70 q0 -24 24 -24 z" fill="#fff" stroke="#1d1b24" stroke-width="4"/>
-<text x="885" y="243" text-anchor="middle" class="hand" font-size="34">Who actually read this?</text>
+<text x="885" y="241" text-anchor="middle" class="hand" font-size="29">Who actually read this?</text>
 <!-- exit door & conveyor -->
 <rect x="660" y="520" width="50" height="80" fill="#2b2842" stroke="#1d1b24" stroke-width="4"/>
 <rect x="700" y="560" width="520" height="22" rx="11" fill="#8a86a6" stroke="#1d1b24" stroke-width="4"/>
