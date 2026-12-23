@@ -57,6 +57,13 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
 
+  // Compact date for the blog index, e.g. "Dec 23 2026".
+  eleventyConfig.addFilter("shortDate", (date) => {
+    const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }).format(date);
+    const day = String(date.getUTCDate()).padStart(2, "0");
+    return `${month} ${day} ${date.getUTCFullYear()}`;
+  });
+
   eleventyConfig.addFilter("readingTime", (content) => {
     const words = stripHtml(content).split(/\s+/).filter(Boolean).length;
     const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));

@@ -1,10 +1,27 @@
 ---
 layout: base.njk
 title: Blog
-summary: All posts, newest first.
+summary: Long-form writing on data platforms, AI reliability and agentic engineering.
 permalink: /blog/
 ---
 <h1>Blog</h1>
-<p class="lead">All posts, newest first.</p>
+<p class="lead blog-intro">Long-form writing on data platforms, AI reliability and agentic engineering. New editions also go out through my LinkedIn newsletter, <a href="{{ site.author.newsletter }}" rel="noopener">Learn, Share, Grow</a>. You can follow along there or through the <a href="/feed/">RSS feed</a>.</p>
+
+<h2 class="section-heading">Personal blog</h2>
 {%- set postList = collections.posts %}
 {% include "partials/post-list.njk" %}
+
+{%- set featuredItems = featured | notOnBlog(collections.posts) %}
+{%- if featuredItems.length %}
+<h2 class="section-heading">On LinkedIn</h2>
+<ul class="featured-list">
+  {%- for item in featuredItems %}
+  <li>
+    <a href="{{ item.url }}" rel="noopener">
+      <span class="featured-title">{{ item.title }}</span>
+      <span class="featured-meta">{{ item.date }}{% if item.series %} · {{ item.series }}{% endif %}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}
